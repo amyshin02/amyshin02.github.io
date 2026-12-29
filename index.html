@@ -1,338 +1,153 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>신채연</title>
-  <meta name="description" content="LLM이 사실을 지어내지 못하게 하는 구조와, 그 구조를 숫자로 검증하는 평가를 만드는 개발자 신채연의 포트폴리오.">
-  <meta property="og:title" content="신채연">
-  <meta property="og:description" content="LLM이 지어내지 못하게 설계하고, 숫자로 검증합니다.">
+  <title>Chaeyeon (Amy) Shin</title>
+  <meta name="description" content="Chaeyeon (Amy) Shin’s research experience, education, and software engineering projects. Currently participating in SemEval-2027.">
+  <meta property="og:title" content="Chaeyeon (Amy) Shin">
+  <meta property="og:description" content="Research experience, education, and software engineering projects. Currently participating in SemEval-2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amyshindev.github.io/">
-  <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <script>
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
   <style>
     :root {
-      --bg: #fcfcfb;
-      --fg: #1c1c1b;
-      --fg-2: #6f6e69;
-      --fg-3: #a3a29c;
-      --hover: #f3f2f0;
-      --line: #e6e5e1;
-      --underline: #c4c3bd;
-      --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
-      --width: 640px;
-      --ease: cubic-bezier(.165, .84, .44, 1);
+      --paper: #fff;
+      --ink: #111;
+      --link: #176ac4;
+      --rule: #aaa;
+      --line: #ccc;
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #111110; --fg: #eeeeec; --fg-2: #a09f99; --fg-3: #6f6d66;
-        --hover: #1c1c1a; --line: #2a2a28; --underline: #494844;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #111110; --fg: #eeeeec; --fg-2: #a09f99; --fg-3: #6f6d66;
-      --hover: #1c1c1a; --line: #2a2a28; --underline: #494844;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
     body {
-      background: var(--bg); color: var(--fg); font-family: var(--sans);
-      font-size: 16px; line-height: 1.75; letter-spacing: -0.005em;
-      word-break: keep-all; overflow-wrap: break-word;
-      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 24px 36px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/1.55 "Helvetica Neue", Arial, sans-serif;
+      overflow-wrap: anywhere;
     }
-    ::selection { background: var(--fg); color: var(--bg); }
-
-    a {
-      color: inherit; text-decoration: underline; text-underline-offset: .22em;
-      text-decoration-thickness: .07em; text-decoration-color: var(--underline);
-      transition: text-decoration-color .15s;
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .16em; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    h1 {
+      font: 500 48px/1.15 Baskerville, Georgia, "Times New Roman", serif;
+      letter-spacing: -.035em;
     }
-    a:hover { text-decoration-color: var(--fg); }
-    :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
-
-    /* Edge blur — top and bottom of the viewport */
-    .edge {
-      position: fixed; left: 0; right: 0; height: 72px; z-index: 5; pointer-events: none;
-      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    main { margin-top: 62px; }
+    section + section, footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--rule);
+      padding-top: 34px;
     }
-    .edge::after { content: ""; position: absolute; inset: 0; }
-    .edge.top { top: 0; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); }
-    .edge.top::after { background: linear-gradient(to bottom, var(--bg), transparent); }
-    .edge.bottom { bottom: 0; -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent); }
-    .edge.bottom::after { background: linear-gradient(to top, var(--bg), transparent); }
-
-    .page { max-width: calc(var(--width) + 48px); margin: 0 auto; padding: 128px 24px 160px; }
-
-    header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 112px; }
-    .name { font-weight: 500; line-height: 1.4; }
-    .name span { display: block; color: var(--fg-2); font-weight: 400; }
-    .contact { margin-top: 12px; font-size: 14px; color: var(--fg-2); display: flex; flex-wrap: wrap; gap: 2px 16px; }
-    .theme {
-      font: inherit; font-size: 14px; color: var(--fg-2); background: none; border: 0; cursor: pointer;
-      padding: 4px 8px; margin: -4px -8px; border-radius: 6px; transition: color .15s, background .15s;
-    }
-    .theme:hover { color: var(--fg); background: var(--hover); }
-
-    section + section { margin-top: 112px; }
-    h2 { font-size: inherit; font-weight: 500; margin-bottom: 20px; }
-    p + p { margin-top: 16px; }
-    .muted { color: var(--fg-2); }
-    .interests { margin: 0; list-style: none; color: var(--fg-2); }
-    .interests li { position: relative; padding-left: 16px; }
-    .interests li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 4px; height: 4px; border-radius: 50%; background: var(--fg-3); }
-
-    /* Plain entries: education, awards */
-    .entries { display: grid; gap: 24px; }
-    .entry .top { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; }
-    .entry .when { font-size: 14px; color: var(--fg-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .entry .sub { color: var(--fg-2); }
-    .entry ul { list-style: none; margin-top: 4px; color: var(--fg-2); font-size: 15px; }
-    .entry li { position: relative; padding-left: 16px; }
-    .entry li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 4px; height: 4px; border-radius: 50%; background: var(--fg-3); }
-
-    /* Key–value rows: skills, others */
-    .rows { display: grid; gap: 10px; }
-    .rows > div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; }
-    .rows dt { color: var(--fg-3); font-size: 15px; }
-    .rows dd { color: var(--fg-2); }
-
-    /* Project list */
-    .list { display: grid; gap: 48px; }
-    .item .head { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; }
-    .item .t { font-weight: 500; letter-spacing: .02em; }
-    .item .t small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--fg-3); margin-left: 8px; }
-    .item .d { grid-column: 1; color: var(--fg-2); }
-    .item .meta { grid-row: 1; grid-column: 2; font-size: 14px; color: var(--fg-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-    .body { padding-top: 12px; color: var(--fg-2); font-size: 15px; }
-    .body .role { color: var(--fg-3); font-size: 14px; }
-    .body ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
-    .body li { position: relative; padding-left: 16px; }
-    .body li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 4px; height: 4px; border-radius: 50%; background: var(--fg-3); }
-    .body b { color: var(--fg); font-weight: 500; }
-    .body .stack { margin-top: 14px; color: var(--fg-3); font-size: 14px; }
-    .body .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--fg); }
-    .body .links a::after { content: " ↗"; text-decoration: none; display: inline-block; margin-left: 2px; color: var(--fg-3); }
-
-
-    /* Entry */
-    .rv { animation: rise .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
-    @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rv { animation: none; }
-    }
-    @media (max-width: 640px) {
-      .page { padding: 80px 20px 120px; }
-      header { margin-bottom: 80px; }
-      section + section { margin-top: 88px; }
-      .item .meta, .entry .when { font-size: 13px; }
-      .rows > div { grid-template-columns: 1fr; gap: 0; }
+    h2 { font-size: 1.5em; letter-spacing: -.035em; margin-bottom: 26px; }
+    h3 { font-size: 1.12em; line-height: 1.4; letter-spacing: -.02em; }
+    article, #profile > p, dl { margin-left: 18px; }
+    article + article { margin-top: 26px; }
+    article p { margin: 7px 0 0 20px; }
+    .date { font-size: .9em; font-weight: 400; white-space: nowrap; }
+    #links { margin-top: 34px; }
+    dl { display: grid; grid-template-columns: 8em minmax(0, auto); width: fit-content; }
+    dt, dd { padding: 1px 9px; }
+    dt { font-weight: bold; border-right: 1px solid var(--line); }
+    dt ~ dt, dd ~ dd { border-top: 1px solid var(--line); }
+    ul { list-style: none; padding: 0 0 0 18px; }
+    li + li { margin-top: 8px; }
+    footer { font-size: .9em; }
+    @media (max-width: 760px) {
+      body { font-size: 16px; padding: 20px 18px 28px; }
+      h1 { font-size: clamp(30px, 9vw, 42px); }
+      main { margin-top: 36px; }
+      h2 { margin-bottom: 17px; }
+      section + section, footer { margin-top: 28px; padding-top: 24px; }
+      article, #profile > p, dl { margin-left: 0; }
+      article p { margin-left: 0; }
+      .date { display: block; margin-top: 2px; }
+      dl { grid-template-columns: auto minmax(0, 1fr); }
+      dt { padding-left: 0; }
+      dd { padding-right: 0; }
+      ul { padding: 0; }
     }
   </style>
 </head>
-<body>
-<div class="edge top" aria-hidden="true"></div>
-<div class="edge bottom" aria-hidden="true"></div>
-
-<div class="page">
-  <header class="rv">
-    <div>
-      <p class="name">신채연<span>AI Engineer · Seoul</span></p>
-      <p class="contact">
-        <a href="mailto:amysoo02@gmail.com">Email</a>
-        <a href="https://github.com/amyshindev" target="_blank" rel="noopener">GitHub</a>
-      </p>
-    </div>
-    <button class="theme" id="themeBtn" type="button">다크</button>
+<body id="top">
+  <header>
+    <h1>Chaeyeon (Amy) Shin</h1>
   </header>
 
   <main>
-    <section class="rv" style="--i:1" id="about">
-      <h2>관심 분야</h2>
-      <ul class="interests">
-        <li>LLM 파인튜닝 · 정렬에서의 데이터 품질</li>
-        <li>지식 기반 · 검색 증강 생성(RAG)</li>
-        <li>LLM 행동에 대한 신뢰할 수 있는 평가</li>
+    <section id="profile">
+      <h2>Profile</h2>
+      <p>I'm an aspiring AI researcher based in Seoul, South Korea.</p>
+
+      <h2 id="links">Links</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd>amysoo02 at ewha.ac.kr</dd>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/amyshin02">github.com/amyshin02</a></dd>
+      </dl>
+    </section>
+
+    <section id="research">
+      <h2>Research Experience</h2>
+      <article>
+        <h3><a href="https://semeval.github.io/SemEval2027/">SemEval-2027</a></h3>
+        <p>I'm participating in a shared task and writing a paper on my work.</p>
+      </article>
+    </section>
+
+    <section id="awards">
+      <h2>Honors &amp; Awards</h2>
+      <article>
+        <h3>Minister of Employment and Labor Award <span class="date">(Sep 2026)</span></h3>
+        <p>Excellence Award, 8th K-Digital Training Hackathon, for <a href="#life-tutorial">Life Tutorial</a></p>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <article>
+        <h3>Ewha Womans University <span class="date">(Mar 2020 – Feb 2026)</span></h3>
+        <p>B.A. in English Language and Literature, with a second major in Japanese Language and Culture</p>
+      </article>
+      <article>
+        <h3>University College London <span class="date">(Sep 2020 – Jul 2021)</span></h3>
+        <p>Certificate of Higher Education in Psychology</p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Engineering Experience</h2>
+      <article>
+        <h3>Shylock <span class="date">(Jun – Aug 2026)</span></h3>
+        <p>I built a courtroom mystery game based on <cite>The Merchant of Venice</cite>. [<a href="https://shylock-trial.xyz" aria-label="Shylock demo">Demo</a>] [<a href="https://github.com/amyshindev/shylock" aria-label="Shylock code">Code</a>]</p>
+      </article>
+      <article id="life-tutorial">
+        <h3>Life Tutorial <span class="date">(Jun – Sep 2026)</span></h3>
+        <p>I was a full-stack developer on the team that built a game about workplace rights for first-time workers. [<a href="https://life-tutorial.com" aria-label="Life Tutorial demo">Demo</a>] [<a href="https://lifetutorial.beyondfacade.cloud" aria-label="Life Tutorial project">Project</a>]</p>
+      </article>
+      <article>
+        <h3>Soundbridge <span class="date">(Jun – Jul 2026)</span></h3>
+        <p>Leading the team, I built the backend for a Korean traditional music recommender. [<a href="https://soundbridge.site" aria-label="Soundbridge demo">Demo</a>] [<a href="https://soundbridge.beyondfacade.cloud" aria-label="Soundbridge project">Project</a>]</p>
+      </article>
+      <article>
+        <h3>Metabole <span class="date">(Aug – Nov 2026)</span></h3>
+        <p>I worked on the backend and cloud infrastructure for an AI agent that analyzes business conditions in Seoul. [<a href="https://beyondfacade.cloud" aria-label="Metabole demo">Demo</a>] [<a href="https://metabole.beyondfacade.cloud" aria-label="Metabole project">Project</a>]</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>Programming Languages</strong> — Python, TypeScript</li>
+        <li><strong>Languages</strong> — English, Korean, Japanese, Chinese (Conversational)</li>
       </ul>
     </section>
-
-    <section class="rv" style="--i:2" id="awards">
-      <h2>수상</h2>
-      <div class="entries">
-        <div class="entry">
-          <div class="top"><span>고용노동부 장관상 (우수상)</span><span class="when">2026.09</span></div>
-          <p class="sub">제8회 K-디지털 트레이닝 해커톤</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="rv" style="--i:3" id="projects">
-      <h2>프로젝트</h2>
-      <div class="list">
-
-        <article class="item">
-          <div class="head">
-            <span class="t">ECHO</span>
-            <span class="d">친구의 4년치 카카오톡 대화로 파인튜닝한 한국어 LLM</span>
-            <span class="meta">2026.11</span>
-          </div>
-          <div class="body">
-            <p class="role">개인 프로젝트</p>
-            <ul>
-              <li>동의를 받은 카카오톡 메시지 37만 건으로 Kanana-1.5-8B를 <b>LoRA 파인튜닝</b> — response-only loss masking · gradient accumulation · early stopping을 포함한 학습 루프를 PyTorch로 직접 구현</li>
-              <li>Held-out validation data(학습에 쓰지 않은 기간)에서 <b>BPC(bits-per-character) 5.95 → 2.81</b>, 평균 응답 길이도 실제 친구와 근접(20자 vs 18자, base model 60자)</li>
-              <li>학습 데이터를 2개월에서 4년(응답 15배)으로 늘리자 BPC 3.18 → 2.81</li>
-              <li><b>LLM-as-a-judge</b> 2종(Kanana, GPT-4o)을 사람의 blind 라벨로 검증(κ 0.85 / 0.90)하고, 두 judge 모두에서 성립하는 결론만 보고</li>
-            </ul>
-            <p class="stack">PyTorch · Transformers · PEFT · Kanana-1.5-8B · GPT-4o</p>
-            <p class="links"><a href="https://forge.coreweave.com/wandb/amysoo02-individual/echo/reports/ECHO-Emulating-Conversational-Habits-of-One-individual--VmlldzoxODM5NjgxMA" target="_blank" rel="noopener">Report</a></p>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="head">
-            <span class="t">SHYLOCK</span>
-            <span class="d">『베니스의 상인』을 바탕으로 한 LLM 법정 추리 웹 게임</span>
-            <span class="meta">2026.06 – 08</span>
-          </div>
-          <div class="body">
-            <p class="role">개인 프로젝트 · 기획부터 배포까지</p>
-            <ul>
-              <li>인물 7명 · 관계 17개를 원문 출처가 달린 <b>Knowledge Graph</b>로 구축 — ablation(조건당 n=42)에서 multi-hop 관계 질문 정확도 <b>21% → 100%</b>, single-fact 질문은 차이 없음</li>
-              <li><b>LLM-as-a-judge</b>로 판결하되, 모든 LLM 호출이 실패하면 rule-based 판정으로 넘어가는 3단 fallback(로컬 모델 → 외부 API → 규칙)</li>
-              <li>Evaluation gate를 통과한 26B 오픈소스 모델을 self-hosting해 <b>월 $200</b>의 API 비용 대체</li>
-            </ul>
-            <p class="stack">Next.js · FastAPI · PostgreSQL · pgvector · Ollama · AWS EC2 · Cloudflare Tunnel</p>
-            <p class="links">
-              <a href="https://shylock-trial.xyz" target="_blank" rel="noopener">Demo</a>
-              <a href="https://github.com/amyshindev/shylock" target="_blank" rel="noopener">GitHub</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="head">
-            <span class="t">LIFE TUTORIAL<small>고용노동부 장관상 수상</small></span>
-            <span class="d">첫 아르바이트의 부당한 상황을 미리 겪어 보는 근로기준법 교육 게임</span>
-            <span class="meta">2026.06 – 09</span>
-          </div>
-          <div class="body">
-            <p class="role">팀 BeyondFacade · 풀스택</p>
-            <ul>
-              <li>LLM은 대화 생성만 맡고 법령 원문은 DB(RAG 청크 1,593개)에서 그대로 인용해 <b>hallucination 경로를 차단</b></li>
-              <li>공개 벤치마크 대신 156건의 도메인 평가셋으로 Gemma3 12B 선정 — 분류 정확도 100% · 값 일치 90.2% · hallucination 0건</li>
-              <li>근로계약서를 OCR로 읽고 <b>rule-based</b>로 위법 조항을 판정, 최종 판단은 상담 기관의 전문가에게 연결(Human-in-the-Loop)</li>
-              <li>개인정보 보호를 위해 폐쇄망에서도 동작하도록 온프레미스 LLM(EXAONE)으로 이중화</li>
-            </ul>
-            <p class="stack">Next.js · TypeScript · Phaser · PaddleOCR · EXAONE · Gemma</p>
-            <p class="links">
-              <a href="https://life-tutorial.com" target="_blank" rel="noopener">Demo</a>
-              <a href="https://lifetutorial.beyondfacade.cloud" target="_blank" rel="noopener">GitHub Pages</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="head">
-            <span class="t">SOUNDBRIDGE</span>
-            <span class="d">지금 기분을 한 문장으로 말하면 어울리는 국악을 추천해 주는 서비스</span>
-            <span class="meta">2026.06 – 07</span>
-          </div>
-          <div class="body">
-            <p class="role">팀 BeyondFacade · 팀장 및 백엔드</p>
-            <ul>
-              <li>국립국악원 공공 음원 500곡 중 사용자의 자연어 입력과 가장 가까운 3곡을 추천 이유와 함께 제시</li>
-              <li>음향 신호 분석 대신 메타데이터(장단 · 악기 · 해설)에서 감정 태그를 추출해 <b>텍스트 임베딩 기반 RAG</b>(pgvector HNSW)로 검색</li>
-              <li>LLM은 query rewriting과 추천 이유 설명만 맡고 곡 정보는 DB에서 가져와 <b>hallucination을 차단</b></li>
-            </ul>
-            <p class="stack">FastAPI · Next.js · PostgreSQL · pgvector · Redis · EXAONE</p>
-            <p class="links">
-              <a href="https://soundbridge.site" target="_blank" rel="noopener">Demo</a>
-              <a href="https://soundbridge.beyondfacade.cloud" target="_blank" rel="noopener">GitHub Pages</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="head">
-            <span class="t">METABOLE</span>
-            <span class="d">공공데이터 근거로 창업 여부를 답하는 서울 상권 분석 에이전트</span>
-            <span class="meta">2026.08 – 11</span>
-          </div>
-          <div class="body">
-            <p class="role">팀 BeyondFacade · AWS EKS 인프라 및 백엔드 · 발표</p>
-            <ul>
-              <li>서울 427개 행정동 × 12개 업종의 창업 위험을 공공데이터 약 1,166만 건으로 판정</li>
-              <li>운영 환경을 Docker Compose에서 <b>AWS EKS</b>로 이전 — Terraform(IaC)으로 리소스 92개 구축, Argo CD(GitOps)가 DB 마이그레이션 성공 후에만 배포</li>
-              <li>k6 부하 테스트: 가상 사용자(VU) 4,500명에서 <b>1,545 RPS</b>(목표 1,500) · p95 latency 36ms</li>
-              <li>RDS Multi-AZ 강제 failover 시 다운타임 약 15초, AWS 크레딧 $400 안에서 운영</li>
-            </ul>
-            <p class="stack">FastAPI · Next.js · PostgreSQL · pgvector · AWS EKS · RDS · Terraform · Argo CD · k6</p>
-            <p class="links">
-              <a href="https://beyondfacade.cloud" target="_blank" rel="noopener">Demo</a>
-              <a href="https://metabole.beyondfacade.cloud" target="_blank" rel="noopener">GitHub Pages</a>
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="rv" style="--i:4" id="skills">
-      <h2>기술</h2>
-      <dl class="rows">
-        <div><dt>Languages</dt><dd>Python</dd></div>
-        <div><dt>AI</dt><dd>PyTorch · Hugging Face Transformers · PEFT · WandB · scikit-learn · Ollama</dd></div>
-        <div><dt>Data</dt><dd>NumPy · pandas · matplotlib</dd></div>
-        <div><dt>Others</dt><dd>Linux (Ubuntu) · SSH · Tailscale · Docker · AWS · FastAPI · PostgreSQL · Kubernetes (EKS)</dd></div>
-      </dl>
-    </section>
-
-    <section class="rv" style="--i:5" id="education">
-      <h2>학력</h2>
-      <div class="entries">
-        <div class="entry">
-          <div class="top"><span>이화여자대학교</span><span class="when">2020.03 – 2026.02</span></div>
-          <p class="sub">B.A. English Language and Literature, Double Major in Japanese Language and Culture</p>
-        </div>
-        <div class="entry">
-          <div class="top"><span>University College London</span><span class="when">2020.09 – 2021.07</span></div>
-          <p class="sub">BSc Psychology (중퇴)</p>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="rv" style="--i:6" id="others">
-      <h2>기타</h2>
-      <dl class="rows">
-        <div><dt>자격</dt><dd>정보처리기사 필기 합격 (2026.08)</dd></div>
-        <div><dt>외국어</dt><dd>영어 OPIc AL · 일본어 OPIc AL, JLPT N1 · 중국어 OPIc IM2</dd></div>
-      </dl>
-    </section>
   </main>
-</div>
 
-<script>
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('themeBtn');
-    function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-    function label() { btn.textContent = isDark() ? '라이트' : '다크'; }
-    label();
-    btn.addEventListener('click', function () {
-      root.dataset.theme = isDark() ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-      label();
-    });
-  })();
-</script>
+  <footer>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
