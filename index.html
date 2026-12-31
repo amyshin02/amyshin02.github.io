@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chaeyeon (Amy) Shin</title>
-  <meta name="description" content="Chaeyeon (Amy) Shin’s research experience, education, and software engineering projects. Currently participating in SemEval-2027.">
+  <meta name="description" content="Chaeyeon (Amy) Shin’s research experience, education, and software engineering projects. Currently participating in SemEval-2027 and LangCode 2027.">
   <meta property="og:title" content="Chaeyeon (Amy) Shin">
-  <meta property="og:description" content="Research experience, education, and software engineering projects. Currently participating in SemEval-2027.">
+  <meta property="og:description" content="Research experience, education, and software engineering projects. Currently participating in SemEval-2027 and LangCode 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amyshin02.github.io/">
   <style>
@@ -26,9 +26,9 @@
       font: 18px/1.55 "Helvetica Neue", Arial, sans-serif;
       overflow-wrap: anywhere;
     }
-    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    h1, h2, h3, p, ul { margin: 0; }
     a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: .16em; }
+    a:hover, #copy-email:hover { text-decoration: underline; text-underline-offset: .16em; }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
     h1 {
       font: 500 48px/1.15 "Times New Roman", Times, serif;
@@ -43,15 +43,23 @@
     h2 { font-size: 1.5em; letter-spacing: -.035em; margin-bottom: 26px; }
     h3 { font-size: 1.12em; line-height: 1.4; letter-spacing: -.02em; }
     #projects h3 { font-weight: 400; text-wrap: pretty; }
-    article, #profile > p, dl { margin-left: 18px; }
+    article { margin-left: 18px; }
     article + article { margin-top: 26px; }
     article p { margin: 7px 0 0 20px; }
     .date { font-size: .9em; font-weight: 400; white-space: nowrap; }
     #links { margin-top: 34px; }
-    dl { display: grid; grid-template-columns: 8em minmax(0, auto); width: fit-content; }
-    dt, dd { padding: 1px 9px; }
-    dt { font-weight: bold; border-right: 1px solid var(--line); }
-    dt ~ dt, dd ~ dd { border-top: 1px solid var(--line); }
+    .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+    .contact a { border-left: 1px solid var(--line); padding-left: 20px; font-weight: bold; }
+    #copy-email {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: bold;
+      color: var(--link);
+      cursor: pointer;
+    }
+    #copy-status { display: inline-block; min-width: 6.3em; font-size: .85em; }
     ul { list-style: none; padding: 0 0 0 18px; }
     li + li { margin-top: 8px; }
     footer { font-size: .9em; }
@@ -61,13 +69,14 @@
       main { margin-top: 36px; }
       h2 { margin-bottom: 17px; }
       section + section, footer { margin-top: 28px; padding-top: 24px; }
-      article, #profile > p, dl { margin-left: 0; }
+      article { margin-left: 0; }
       article p { margin-left: 0; }
       .date { display: block; margin-top: 2px; }
-      dl { grid-template-columns: auto minmax(0, 1fr); }
-      dt { padding-left: 0; }
-      dd { padding-right: 0; }
       ul { padding: 0; }
+    }
+    @media (max-width: 340px) {
+      .contact { flex-direction: column; }
+      .contact a { border-left: 0; padding-left: 0; }
     }
   </style>
 </head>
@@ -78,23 +87,26 @@
 
   <main>
     <section id="profile">
-      <h2>Profile</h2>
-      <p>I'm an aspiring AI researcher based in Seoul, South Korea.</p>
+      <p>Hi! I'm an aspiring AI researcher based in Seoul, South Korea. I'm broadly interested in NLP, computational linguistics, and machine learning.</p>
 
-      <h2 id="links">Links</h2>
-      <dl>
-        <dt>Email</dt>
-        <dd>amysoo02 at ewha.ac.kr</dd>
-        <dt>GitHub</dt>
-        <dd><a href="https://github.com/amyshin02">github.com/amyshin02</a></dd>
-      </dl>
+      <p id="links" class="contact">
+        <span>
+          <button type="button" id="copy-email" aria-describedby="copy-status">Email</button>
+          <span id="copy-status" aria-live="polite">(click to copy)</span>
+        </span>
+        <a href="https://github.com/amyshin02">GitHub</a>
+      </p>
     </section>
 
     <section id="research">
       <h2>Research Experience</h2>
       <article>
         <h3>SemEval-2027</h3>
-        <p>I'm participating in a shared task and writing a paper on my work.</p>
+        <p>Details coming soon</p>
+      </article>
+      <article>
+        <h3>LangCode 2027</h3>
+        <p>Details coming soon</p>
       </article>
     </section>
 
@@ -150,5 +162,24 @@
   <footer>
     <a href="#top">Back to top</a>
   </footer>
+  <script>
+    const copyStatus = document.getElementById('copy-status');
+    const copyHint = copyStatus.textContent;
+    let resetTimer;
+
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      // Obfuscation only. The address is still recoverable from the public script.
+      const email = atob('YW15c29vMDJAZ21haWwuY29t');
+      clearTimeout(resetTimer);
+      copyStatus.textContent = copyHint;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = '(copied!)';
+        resetTimer = setTimeout(() => { copyStatus.textContent = copyHint; }, 2000);
+      } catch {
+        window.prompt('Copy this email address manually', email);
+      }
+    });
+  </script>
 </body>
 </html>
